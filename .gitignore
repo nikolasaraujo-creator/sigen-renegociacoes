@@ -1,0 +1,14 @@
+# Dependências e artefatos de ferramentas
+node_modules/
+dist/
+build/
+
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+
+# Arquivos do sistema operacional e do editor
+.DS_Store
+Thumbs.db
+.vscode/

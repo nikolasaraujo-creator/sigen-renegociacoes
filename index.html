@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Define o idioma principal da página como português do Brasil. -->
+<html lang="pt-BR">
+<head>
+  <!-- Permite que caracteres acentuados sejam exibidos corretamente. -->
+  <meta charset="UTF-8" />
+  <!-- Ajusta a escala da página para telas de celulares e tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Define o texto exibido na aba do navegador. -->
+  <title>Prontuário - Renegociações</title>
+  <!-- Carrega as regras visuais da aplicação. -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Agrupa a barra lateral e o conteúdo principal da aplicação. -->
+  <div class="app">
+    <!-- Barra lateral com os módulos e menus do sistema. -->
+    <aside class="sidebar">
+      <!-- Entrada superior do menu de configurações. -->
+      <div class="sidebar-item top-item"><span class="icon">⚙</span><span>Configuração</span><span class="chevron">⌄</span></div>
+      <!-- Seção de registro atualmente expandida. -->
+      <div class="sidebar-section active-section">
+        <div class="sidebar-item section-title"><span class="icon">♟</span><span>Registro e cadastro</span><span class="chevron">⌃</span></div>
+        <!-- Submenu com as opções relacionadas a profissionais. -->
+        <div class="sidebar-subsection">
+          <div class="sidebar-item"><span class="icon">●</span><span>Integração</span><span class="chevron">⌄</span></div>
+          <div class="sidebar-item selected"><span class="icon">●</span><span>Profissionais</span><span class="chevron">⌃</span></div>
+          <div class="sidebar-item nested"><span class="icon">●</span><span>Solicitações</span><span class="chevron">⌄</span></div>
+          <div class="sidebar-item nested"><span class="icon">●</span><span>Profissionais inscritos</span></div>
+          <div class="sidebar-item nested"><span class="icon">●</span><span>Ajustes de profissionais</span></div>
+          <div class="sidebar-item nested"><span class="icon">⟳</span><span>Atualização de Profissionais</span></div>
+          <div class="sidebar-item nested"><span class="icon">▣</span><span>Controle de impressão da CIP</span></div>
+          <div class="sidebar-item nested"><span class="icon">▣</span><span>Controle de impressão da CIP ...</span></div>
+          <div class="sidebar-item nested"><span class="icon">◴</span><span>Status de emissão da CIP</span></div>
+          <div class="sidebar-item nested"><span class="icon">▥</span><span>Ajuste de Validade CIP por CSV</span></div>
+        </div>
+      </div>
+      <div class="sidebar-item"><span class="icon">▥</span><span>Empresa</span><span class="chevron">⌄</span></div>
+      <div class="sidebar-item"><span class="icon">▤</span><span>Instituição de Ensino</span><span class="chevron">⌄</span></div>
+      <div class="sidebar-item"><span class="icon">▥</span><span>Relatórios</span><span class="chevron">⌄</span></div>
+    </aside>
+
+    <!-- Área principal que apresenta os dados do profissional. -->
+    <main class="main">
+      <!-- Cabeçalho com imagem, identificação e ações do perfil. -->
+      <section class="profile">
+        <!-- Ilustração do profissional feita somente com CSS. -->
+        <div class="profile-photo"><div class="person-head"></div><div class="person-body"></div><div class="stethoscope">○</div></div>
+        <!-- Informações textuais do profissional selecionado. -->
+        <div class="profile-info"><h1>MAGALY GONCALVES PEREIRA</h1><div class="registration">242104-TE, 379316-AE</div><div class="categories">Categoria(s): AUXILIAR DE ENFERMAGEM, TÉCNICO DE ENFERMAGEM</div></div>
+        <!-- Ações rápidas disponíveis no cabeçalho. -->
+        <div class="profile-actions"><span class="user-icon">●</span><span class="gear-icon">⚙</span></div>
+      </section>
+      <!-- Abas principais de navegação do prontuário. -->
+      <div class="main-tabs"><button class="arrow-btn" aria-label="Voltar">‹</button><button>Informações</button><button>Formação</button><button>Inscrições</button><button class="tab-active">Financeiro</button><button>Processos</button><button>Protocolos</button><button>Ocorrências</button><button class="arrow-btn" aria-label="Avançar">›</button></div>
+      <!-- Abas específicas da área financeira. -->
+      <div class="financial-tabs"><button>Débitos</button><button class="financial-active">Renegociações</button><button>Extratos</button><button>Notificações</button></div>
+
+      <!-- Conteúdo da tela de renegociações. -->
+      <section class="content">
+        <h2>Renegociações</h2>
+        <!-- Painel que reúne ações, filtros e resultados. -->
+        <div class="renegociation-card">
+          <!-- Barra com a ação de criação de acordo. -->
+          <div class="card-toolbar"><button class="new-btn" id="newAgreement">Novo Acordo</button></div>
+          <!-- Aviso sobre o prazo restante para regularizar a parcela pendente. -->
+          <aside class="renegotiation-alert" role="alert" aria-labelledby="alertTitle">
+            <h3 id="alertTitle">Atenção: Renegociação em risco</h3>
+            <p><strong>Faltam 7 dias para o prazo de regularização da parcela pendente.</strong></p>
+            <p>Regularize o pagamento para <strong>evitar a quebra da renegociação</strong>, conforme as regras estabelecidas para o acordo.</p>
+            <p><strong>Não deixe para a última hora.</strong></p>
+          </aside>
+          <!-- Campos usados para restringir os acordos exibidos. -->
+          <div class="filters">
+            <!-- Filtro pelo número identificador do acordo. --><div class="field"><label>Número do Acordo</label><input id="agreementNumber" type="text" /></div>
+            <!-- Filtro pela data em que o acordo foi criado. --><div class="field"><label>Data do Acordo</label><input id="agreementDate" type="date" /></div>
+            <!-- Filtro pelo ano da anuidade relacionada. --><div class="field"><label>Anuidade</label><input id="year" type="text" /></div>
+            <!-- Botões para limpar ou aplicar os filtros. --><div class="filter-actions"><button class="secondary-btn" id="clearFilters">Limpar Filtro</button><button class="primary-btn" id="filterBtn">Filtrar</button></div>
+          </div>
+          <!-- Área com rolagem horizontal para tabelas estreitas. --><div class="table-wrapper"><table><thead><tr><th>Número</th><th>Descrição</th><th>Data Acordo</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="agreementsTable"><tr><td>00233.004395/2026-RNG-05</td><td>Renegociação do(s) débito(s) 2020,2021,2022,2024</td><td>2026-03-16</td><td><span class="status-broken">Acordo Quebrado</span></td><td><button class="edit-btn" title="Editar">✎</button></td></tr><tr><td>00192.001227/2025-RNG-03</td><td>Renegociação do(s) débito(s) 2019,2023</td><td>2025-09-12</td><td><span class="status-paid">Pago</span></td><td><button class="edit-btn" title="Editar">✎</button></td></tr></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Modal usado para criar um novo acordo. A classe hidden inicia sua ocultação. -->
+  <div class="modal hidden" id="modal"><div class="modal-content"><div class="modal-header"><h3>Novo Acordo</h3><button id="closeModal">×</button></div><div class="modal-body"><p>Exemplo de janela para criação de uma nova renegociação.</p><label>Descrição</label><input id="newDescription" type="text" placeholder="Digite a descrição" /></div><div class="modal-footer"><button class="secondary-btn" id="cancelModal">Cancelar</button><button class="primary-btn" id="saveAgreement">Salvar</button></div></div></div>
+  <!-- Carrega o comportamento interativo depois que o HTML foi criado. --><script src="script.js"></script>
+</body>
+</html>
